@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>マイカウンター</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f5f3ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .app {
+      background: white;
+      padding: 40px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 4px 20px #0001;
+      width: 75%;
+      max-width: 320px;
+    }
+    h1 { color: #6d55b5; }
+    #count {
+      font-size: 64px;
+      margin: 30px 0;
+      color: #444;
+    }
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 15px 28px;
+      font-size: 18px;
+      margin: 5px;
+      background: #8065d5;
+      color: white;
+    }
+    button.reset { background: #aaa; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>マイカウンター</h1>
+    <p>ボタンを押してみよう！</p>
+    <div id="count">0</div>
+    <button onclick="changeCount(1)">＋ 1</button>
+    <button class="reset" onclick="changeCount(-1)">－ 1</button>
+    <br><br>
+    <button class="reset" onclick="resetCount()">リセット</button>
+  </div>
+
+  <script>
+    let count = 0;
+
+    function changeCount(value) {
+      count += value;
+      document.getElementById("count").textContent = count;
+    }
+
+    function resetCount() {
+      count = 0;
+      document.getElementById("count").textContent = count;
+    }
+  </script>
+</body>
+</html>
